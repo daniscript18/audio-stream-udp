@@ -24,19 +24,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # ✅ Instala vcpkg (con cache) sin requerir submodule ./vcpkg
-      - name: Setup vcpkg
-        uses: microsoft/setup-vcpkg@v2
+      - name: Enable vcpkg GitHub Actions cache backend
+        uses: actions/github-script@v7
         with:
-          # opcional: fija versión estable; puedes quitarlo y usar latest
-          vcpkgGitCommitId: 6f7ffeb0e0b1f6a8f5c7a6c0c6f0c0a0c0b0c0b0
-          # Cache based on vcpkg.json
-          vcpkgJsonGlob: "**/vcpkg.json"
+          script: |
+            core.exportVariable('VCPKG_BINARY_SOURCES', 'clear;x-gha,readwrite')
+
+      - name: Setup vcpkg (cached)
+        uses: friendlyanon/setup-vcpkg@v1
+        with:
+          manifest-dir: ${{ github.workspace }}
+          triplet: ${{ matrix.triplet }}
 
       - name: Configure (CMake)
         shell: pwsh
         run: |
-          cmake -B "${{ matrix.build_dir }}" -S . -A "${{ matrix.cmake_arch }}" `
+          cmake -S . -B "${{ matrix.build_dir }}" -G "Visual Studio 17 2022" -A "${{ matrix.cmake_arch }}" `
             "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake" `
             "-DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }}"
 
