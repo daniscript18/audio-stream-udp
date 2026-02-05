@@ -1,0 +1,94 @@
+# =========================
+# General
+# =========================
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# =========================
+# Build directories
+# =========================
+/build/
+/build-*/
+/out/
+/bin/
+/dist/
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.cmake.user
+
+# =========================
+# Visual Studio
+# =========================
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.*
+*.vcxproj.user
+*.filters
+*.opendb
+*.db
+*.ilk
+*.pdb
+*.idb
+*.tlog
+*.lastbuildstate
+
+# =========================
+# Executables / binaries
+# =========================
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+
+# =========================
+# Qt (windeployqt output)
+# =========================
+platforms/
+styles/
+imageformats/
+iconengines/
+translations/
+qml/
+plugins/
+
+Qt5*.dll
+Qt6*.dll
+libEGL.dll
+libGLESv2.dll
+opengl32sw.dll
+D3Dcompiler_47.dll
+qwindows.dll
+
+# =========================
+# vcpkg
+# =========================
+/vcpkg_installed/
+/vcpkg/buildtrees/
+/vcpkg/packages/
+/vcpkg/downloads/
+/vcpkg/logs/
+/vcpkg/.vcpkg-root
+
+# =========================
+# PowerShell
+# =========================
+*.ps1.user
+
+# =========================
+# User / local config
+# =========================
+.env
+.env.*
+.local/

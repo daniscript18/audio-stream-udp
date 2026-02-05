@@ -1,0 +1,10 @@
+{
+  "name": "audio-stream-udp",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "opus",
+    "portaudio",
+    "qt5-base",
+    "qt5-svg"
+  ]
+}
