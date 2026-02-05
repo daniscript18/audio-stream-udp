@@ -30,17 +30,25 @@ jobs:
           script: |
             core.exportVariable('VCPKG_BINARY_SOURCES', 'clear;x-gha,readwrite')
 
-      - name: Setup vcpkg (cached)
-        uses: friendlyanon/setup-vcpkg@v1
-        with:
-          manifest-dir: ${{ github.workspace }}
-          triplet: ${{ matrix.triplet }}
+      - name: Clone vcpkg
+        shell: pwsh
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git $env:RUNNER_TEMP\vcpkg
+          cd $env:RUNNER_TEMP\vcpkg
+          .\bootstrap-vcpkg.bat
+
+      - name: Install dependencies (manifest)
+        shell: pwsh
+        run: |
+          $VCPKG = "$env:RUNNER_TEMP\vcpkg\vcpkg.exe"
+          & $VCPKG install --triplet ${{ matrix.triplet }} --x-manifest-root "${{ github.workspace }}"
 
       - name: Configure (CMake)
         shell: pwsh
         run: |
+          $TOOLCHAIN = "$env:RUNNER_TEMP\vcpkg\scripts\buildsystems\vcpkg.cmake"
           cmake -S . -B "${{ matrix.build_dir }}" -G "Visual Studio 17 2022" -A "${{ matrix.cmake_arch }}" `
-            "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake" `
+            "-DCMAKE_TOOLCHAIN_FILE=$TOOLCHAIN" `
             "-DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }}"
 
       - name: Build Release
